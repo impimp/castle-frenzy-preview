@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b2238">
+<title>Castle Frenzy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="portrait">
+  <div id="field">
+    <canvas id="cv"></canvas>
+    <div id="hud">
+      <div id="hpBar"><div id="hpFill"></div><div id="hpGhost"></div><span id="hpTxt">400</span></div>
+      <div id="topRow">
+        <div id="goldBox"><i class="coin"></i><span id="goldTxt">0</span><small id="incTxt">+6/s</small></div>
+        <div id="roundBox"><div id="roundTxt">Get ready!</div><div id="roundBar"><div id="roundFill"></div></div><div id="nextWave"></div></div>
+        <div class="hbtns">
+          <button id="btnSpeed" class="hbtn" type="button" aria-label="Game speed">1x</button>
+          <button id="btnPause" class="hbtn" type="button" aria-label="Pause"><b class="pz"></b></button>
+        </div>
+      </div>
+      <div id="bossBar" hidden><span id="bossName">Boss</span><div id="bossTrack"><div id="bossFill"></div></div></div>
+    </div>
+    <div id="toast"></div>
+    <button id="btnBomb" type="button" aria-label="Royal Bomb"><img alt=""><b id="bombN">1</b><span id="bombLbl">BOMB</span></button>
+    <div id="catRing" hidden></div>
+    <div id="tapHint" hidden aria-hidden="true">
+      <div class="th-ring"></div><div class="th-ring r2"></div>
+      <svg class="th-hand" viewBox="0 0 64 64"><path d="M26 6c-3 0-5 2-5 5v24l-4-4c-2-2-5-2-7 0s-2 5 0 7l13 14c3 3 6 5 11 5h6c8 0 14-6 14-14V31c0-3-2-5-5-5s-5 2-5 5v-2c0-3-2-5-5-5s-5 2-5 5v-2c0-3-2-5-5-5-1 0-2 0-3 1V11c0-3-2-5-5-5z" fill="#fff" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div class="th-txt">TAP to throw stones!</div>
+    </div>
+    <div id="startBtnWrap" hidden><button id="btnGo" type="button">START WAVE ▶</button></div>
+  </div>
+  <div id="dock">
+    <div id="slotsRow"><div id="slots"></div><div id="sets"></div></div>
+    <div id="shopRow"><div id="shopSoon" hidden></div><div id="cards"></div><button id="btnReroll" type="button" aria-label="Reroll shop"><span class="rr">↻</span><b id="rerollCost">20</b></button></div>
+    <div id="info"><div id="waveInfo"></div><div id="nextBoss"></div><div id="relicRow"></div><div class="keys">1-4 buy · R reroll · B bomb · F speed · Space pause</div></div>
+    <div id="cardTip" hidden></div>
+  </div>
+
+  <div id="tip" hidden></div>
+
+  <!-- title -->
+  <div id="title" class="screen">
+    <div class="tbox">
+      <div class="logo"><span class="l1">CASTLE</span><span class="l2">FRENZY</span></div>
+      <p class="tag">Hold the island. Build a ridiculous war machine.</p>
+      <div id="lvPick" class="lvpick">
+        <div class="lvrow"><button id="lvPrev" class="lvarrow" type="button" aria-label="Previous island">‹</button><div id="lvDots" class="lvdots"></div><button id="lvNext" class="lvarrow" type="button" aria-label="Next island">›</button></div>
+        <div class="lvname"><b id="lvName">Green Isle</b><small id="lvTag"></small></div>
+      </div>
+      <button id="btnPlay" class="big gold" type="button">PLAY</button>
+      <div class="trow">
+        <button id="btnMeta" class="mid" type="button"><span>Upgrades</span><i id="metaBadge" hidden>!</i></button>
+        <button id="btnBoard" class="sq" type="button" aria-label="Hall of Heroes">🏆</button>
+        <button id="btnSound" class="sq" type="button" aria-label="Sound">🔊</button>
+        <button id="btnMusic" class="sq" type="button" aria-label="Music">🎵</button>
+      </div>
+      <div id="titleStats" class="tstats"></div>
+      <div class="studio">a MidnightPancakes game</div>
+    </div>
+  </div>
+
+  <!-- generic modal -->
+  <div id="modal" class="screen dim" hidden><div class="mbox" id="mbox"></div></div>
+
+  <!-- meta progression -->
+  <div id="meta" class="screen dim" hidden>
+    <div class="metabox">
+      <div class="mhead"><button id="metaBack" class="sq" type="button" aria-label="Back">←</button><h2>Upgrades</h2><div class="gems"><i class="gem"></i><span id="gemTxt">0</span></div></div>
+      <div class="tabs"><button class="tab on" data-tab="castle" type="button">Castle</button><button class="tab" data-tab="armory" type="button">Armory</button></div>
+      <div id="metaList" class="mlist"></div>
+    </div>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/art.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/save.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
